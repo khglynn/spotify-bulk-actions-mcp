@@ -137,14 +137,55 @@ async def favicon_png(request: Request):
                     headers={"Cache-Control": "public, max-age=3600"})
 
 
+#: The phone home-screen icon (solid to its edges: iOS fills see-through
+#: corners with black) and the link-preview card. og.jpg is drawn from
+#: assets/og.html (the logo on navy, 1200x630).
+_STATIC = Path(__file__).parent
+_PICTURES = {
+    "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
+    "/apple-touch-icon-precomposed.png": ("apple-touch-icon.png", "image/png"),
+    "/og.jpg": ("og.jpg", "image/jpeg"),
+}
+
+
+async def _picture(request: Request):
+    from starlette.responses import Response
+
+    name, media_type = _PICTURES[request.url.path]
+    return Response((_STATIC / name).read_bytes(), media_type=media_type,
+                    headers={"Cache-Control": "public, max-age=86400"})
+
+
+for _path in _PICTURES:
+    mcp.custom_route(_path, methods=["GET"])(_picture)
+
+_ORIGIN = "https://spotify-mcp.kevinhg.com"
+_TITLE = "Spotify Bulk Actions MCP"
+_DESCRIPTION = "Big playlist and library changes, from Claude."
+
+
 @mcp.custom_route("/", methods=["GET"])
 async def root(request: Request):
     from starlette.responses import HTMLResponse
 
     return HTMLResponse(
-        '<!doctype html><html><head><title>Spotify Bulk Actions MCP</title>'
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<title>{_TITLE}</title>'
+        f'<meta name="description" content="{_DESCRIPTION}">'
+        '<meta name="robots" content="noindex, nofollow">'
         '<link rel="icon" type="image/png" href="/favicon.png">'
-        '</head><body><p>Spotify Bulk Actions MCP — connect via your MCP client at /mcp.</p></body></html>'
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+        '<meta property="og:type" content="website">'
+        f'<meta property="og:title" content="{_TITLE}">'
+        f'<meta property="og:description" content="{_DESCRIPTION}">'
+        f'<meta property="og:url" content="{_ORIGIN}/">'
+        f'<meta property="og:image" content="{_ORIGIN}/og.jpg">'
+        '<meta property="og:image:width" content="1200">'
+        '<meta property="og:image:height" content="630">'
+        '<meta name="twitter:card" content="summary_large_image">'
+        f'</head><body><p>{_TITLE}: connect via your MCP client at /mcp.</p></body></html>',
+        headers={"X-Robots-Tag": "noindex, nofollow"},
     )
 
 
