@@ -159,7 +159,6 @@ async def _picture(request: Request):
 for _path in _PICTURES:
     mcp.custom_route(_path, methods=["GET"])(_picture)
 
-_ORIGIN = "https://spotify-mcp.kevinhg.com"
 _TITLE = "Spotify Bulk Actions MCP"
 _DESCRIPTION = "Big playlist and library changes, from Claude."
 
@@ -168,6 +167,9 @@ _DESCRIPTION = "Big playlist and library changes, from Claude."
 async def root(request: Request):
     from starlette.responses import HTMLResponse
 
+    # A link card names its picture in full: the hosted address (MCP_BASE_URL, set where it runs behind OAuth),
+    # else the address this request came in on, so a copy someone else runs names its own.
+    origin = (os.environ.get("MCP_BASE_URL") or str(request.base_url)).rstrip("/")
     return HTMLResponse(
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -179,8 +181,8 @@ async def root(request: Request):
         '<meta property="og:type" content="website">'
         f'<meta property="og:title" content="{_TITLE}">'
         f'<meta property="og:description" content="{_DESCRIPTION}">'
-        f'<meta property="og:url" content="{_ORIGIN}/">'
-        f'<meta property="og:image" content="{_ORIGIN}/og.jpg">'
+        f'<meta property="og:url" content="{origin}/">'
+        f'<meta property="og:image" content="{origin}/og.jpg">'
         '<meta property="og:image:width" content="1200">'
         '<meta property="og:image:height" content="630">'
         '<meta name="twitter:card" content="summary_large_image">'
