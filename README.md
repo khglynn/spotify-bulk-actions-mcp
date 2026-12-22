@@ -78,7 +78,7 @@ Made cause I can't not have headphones on, support my 80k+ pocast subscriptions.
 
 ### 1. Prerequisites
 
-- Python 3.10+
+- Python 3.11+
 - A Spotify account with Premium (Spotify requires it of the developer app's owner since 2026)
 - Spotify Developer credentials ([get them here](https://developer.spotify.com/dashboard))
 
