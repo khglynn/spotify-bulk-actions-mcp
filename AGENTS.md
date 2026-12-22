@@ -47,8 +47,9 @@ Python MCP server for bulk Spotify operations - batch playlist creation, library
 `MCP_TRANSPORT=stdio` (the default) is the local Claude Code registration;
 `MCP_TRANSPORT=http` (set in the `Dockerfile`) serves the hosted claude.ai
 connector on Cloud Run. Deploys run only from `deploy/deploy-spotify.sh` in the
-parent collection repo (a repo of its own, not always the folder above this
-one), which builds from a fresh clone of GitHub main, so merge first.
+parent collection repo, `self-hosted-mcps` (a repo of its own, not always the
+folder above this one), which builds from a fresh clone of GitHub main, so merge
+first.
 
 ## Tests
 
