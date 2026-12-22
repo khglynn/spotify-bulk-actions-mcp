@@ -1,6 +1,6 @@
 # Spotify Bulk Actions MCP
 
-*Created: 2025-12-12*
+*Created: 2025-12-12* · **Last verified:** 2026-12-21
 
 ## What This Is
 
@@ -31,13 +31,25 @@ Python MCP server for bulk Spotify operations - batch playlist creation, library
   `POST /me/playlists` (`current_user_playlist_create`), playlist reads use
   `playlist_items`. Old per-user endpoints still respond for this grandfathered
   app but are slated for removal — don't reintroduce them.
-- Development Mode limits (2026): max 5 allowlisted users per Client ID, owner
-  must hold Premium, search `limit` capped at 10.
+- Development Mode limits: max 5 allowlisted users per Client ID and the owner
+  must hold Premium, for existing apps too since March 9, 2026 (Spotify's
+  [post](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security));
+  search `limit` capped at 10 (its
+  [changelog](https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide)).
+  Both checked 2026-12-21.
 - All 36 tools carry `readOnlyHint`/`destructiveHint` annotations (23 read-only /
   9 additive / 4 destructive) — keep new tools annotated.
-- Known cleanup candidate (hosted mode): `export_*` / CSV tools write to the
-  container-local `exports/` dir, which is ephemeral and unreachable on Cloud Run.
-  They should return CSV content inline when `MCP_TRANSPORT=http`. Not yet done.
+- The `export_*` and CSV tools return their content inline and write no files, so
+  they work the same hosted. The only disk writes are the `.spotify_cache/` folder.
+
+## Hosted mode
+
+`MCP_TRANSPORT=stdio` (the default) is the local Claude Code registration;
+`MCP_TRANSPORT=http` (set in the `Dockerfile`) serves the hosted claude.ai
+connector on Cloud Run. Deploys run only from `deploy/deploy-spotify.sh` in the
+parent collection repo, `self-hosted-mcps` (a repo of its own, not always the
+folder above this one), which builds from a fresh clone of GitHub main, so merge
+first.
 
 ## Tests
 
